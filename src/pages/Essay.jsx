@@ -1,11 +1,12 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Share2, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Share2, Check, List } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "../content/site";
 import { sortedArticles, findArticle, isoMonth } from "../content/writing";
 import NotFound from "./NotFound";
 import Prose from "../components/Prose";
 import Diagram from "../components/Diagram";
+import BackToTop from "../components/BackToTop";
 import { sectionIds, readingProgress } from "../lib/essay";
 
 export default function Essay() {
@@ -110,7 +111,10 @@ export default function Essay() {
 
       {article.content.length >= 3 && (
         <nav aria-label="Contents" className="rounded-2xl border border-line bg-surface p-5 font-sans text-sm">
-          <p className="mb-3 font-mono text-xs uppercase tracking-wider text-faint">Contents</p>
+          <p className="mb-3 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-faint">
+            <List className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Contents</span>
+          </p>
           <ol className="flex flex-col gap-2">
             {article.content.map((sec, idx) => (
               <li key={ids[idx]} className="grid grid-cols-[2rem_1fr]">
@@ -170,6 +174,7 @@ export default function Essay() {
           aria-hidden="true"
         />
       </Link>
+      <BackToTop />
     </article>
   );
 }

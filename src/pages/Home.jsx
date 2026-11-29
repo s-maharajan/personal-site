@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Sparkles, Terminal } from "lucide-react";
 import { site } from "../content/site";
 import { profile } from "../content/profile";
 import { sortedArticles } from "../content/writing";
 import { learningSections } from "../content/learning";
 import { allEntries, entryCount, entryPath, formatDay } from "../lib/learning";
 import { GithubIcon, LinkedinIcon } from "../components/Icons";
-import { ArrowUpRight } from "lucide-react";
 import SectionCard from "../components/SectionCard";
 import PostList from "../components/PostList";
 
@@ -47,7 +46,9 @@ export default function Home() {
         </h1>
         <p className="fade-in fade-in-2 font-serif text-xl sm:text-2xl/8 leading-snug text-muted italic">{site.tagline}</p>
         <div className="fade-in fade-in-3 flex flex-wrap items-center gap-3 pt-1 text-sm">
-          <Link to="/learning" className="btn-primary">Browse the learning log</Link>
+          <Link to="/learning" className="btn-primary">
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" /> Browse the learning log
+          </Link>
           {site.links.github && (
             <a href={site.links.github} target="_blank" rel="noreferrer" className="btn-ghost">
               <GithubIcon className="h-3.5 w-3.5" /> GitHub
@@ -85,11 +86,18 @@ export default function Home() {
             {featured.title}
           </h3>
           <p className="text-sm leading-relaxed text-muted">{featured.summary}</p>
-          <span className="mt-auto pt-2 font-mono text-xs text-faint">{featured.date} · {featured.readTime}</span>
+          <span className="mt-auto flex items-center justify-between gap-2 pt-2 font-mono text-xs text-faint">
+            <span>{featured.date} · {featured.readTime}</span>
+            <span className="inline-flex items-center gap-1 text-accent">
+              Read essay <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-1" aria-hidden="true" />
+            </span>
+          </span>
         </Link>
 
         <div className="flex flex-col gap-3 rounded-2xl border border-line bg-raised p-6">
-          <span className="font-mono text-xs uppercase tracking-wider text-accent">Latest learning</span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-accent">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Latest learning
+          </span>
           <ul className="flex flex-col divide-y divide-line">
             {recent.map((e) => (
               <li key={`${e.section.slug}-${e.slug}`} className="py-2.5 first:pt-0">
@@ -102,7 +110,10 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <Link to="/learning" className="mt-auto text-sm text-accent hover:text-accent-hover">All {entryCount} notes →</Link>
+          <Link to="/learning" className="group mt-auto inline-flex w-fit items-center gap-1 text-sm text-accent hover:text-accent-hover">
+            All {entryCount} notes
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -149,7 +160,10 @@ export default function Home() {
                 className="group card-hover flex h-full flex-col gap-2 rounded-2xl border border-line bg-surface p-5"
               >
                 <span className="flex items-center justify-between font-mono text-sm text-text group-hover:text-accent">
-                  {project.name}
+                  <span className="inline-flex items-center gap-1.5">
+                    <Terminal className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+                    {project.name}
+                  </span>
                   <ArrowUpRight className="h-4 w-4 transition motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" />
                 </span>
                 <span className="text-sm leading-relaxed text-muted">{project.description}</span>

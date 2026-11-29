@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Award, Terminal } from "lucide-react";
 import { site } from "../content/site";
 import { profile } from "../content/profile";
 import { learningSections } from "../content/learning";
+import { GithubIcon, LinkedinIcon } from "../components/Icons";
 
 function Section({ id, title, children }) {
   return (
@@ -64,8 +65,11 @@ export default function About() {
         <ul className="grid gap-2 sm:grid-cols-2">
           {profile.certifications.map(([name, issuer]) => (
             <li key={name} className="rounded-xl border border-line bg-surface px-4 py-3">
-              <p className="text-sm font-medium text-text">{name}</p>
-              <p className="mt-0.5 font-mono text-xs text-faint">{issuer}</p>
+              <p className="flex items-start gap-2 text-sm font-medium text-text">
+                <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+                <span>{name}</span>
+              </p>
+              <p className="mt-0.5 pl-5.5 font-mono text-xs text-faint">{issuer}</p>
             </li>
           ))}
         </ul>
@@ -81,7 +85,8 @@ export default function About() {
                 rel="noreferrer"
                 className="group card-hover flex flex-col gap-1 rounded-xl border border-line bg-surface px-4 py-3"
               >
-                <span className="inline-flex items-center gap-1 font-mono text-sm text-text group-hover:text-accent">
+                <span className="inline-flex items-center gap-1.5 font-mono text-sm text-text group-hover:text-accent">
+                  <Terminal className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                   {project.name} <ArrowUpRight className="h-3.5 w-3.5 transition motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true" />
                 </span>
                 <span className="text-sm leading-relaxed text-muted">{project.description}</span>
@@ -94,10 +99,14 @@ export default function About() {
 
       <div className="flex flex-wrap items-center gap-3 text-sm">
         {site.links.github && (
-          <a href={site.links.github} target="_blank" rel="noreferrer" className="btn-primary">GitHub</a>
+          <a href={site.links.github} target="_blank" rel="noreferrer" className="btn-primary">
+            <GithubIcon className="h-3.5 w-3.5" /> GitHub
+          </a>
         )}
         {site.links.linkedin && (
-          <a href={site.links.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">LinkedIn</a>
+          <a href={site.links.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">
+            <LinkedinIcon className="h-3.5 w-3.5" /> LinkedIn
+          </a>
         )}
       </div>
     </div>

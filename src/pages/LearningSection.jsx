@@ -1,9 +1,10 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Info, List, Terminal } from "lucide-react";
 import { learningSections } from "../content/learning";
 import { findSection, formatDay, latestDate, sourceHost } from "../lib/learning";
 import { inline } from "../components/Prose";
 import Diagram from "../components/Diagram";
+import BackToTop from "../components/BackToTop";
 import NotFound from "./NotFound";
 
 function Entry({ entry, number }) {
@@ -43,14 +44,18 @@ function Entry({ entry, number }) {
 
       {entry.tryIt && (
         <div className="rounded-xl border border-line bg-raised px-4 py-3">
-          <h3 className="mb-1 font-mono text-xs uppercase tracking-wider text-accent">Try it</h3>
+          <h3 className="mb-1 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-accent">
+            <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Try it</span>
+          </h3>
           <p className="text-sm leading-relaxed text-text wrap-break-word">{inline(entry.tryIt)}</p>
         </div>
       )}
 
       {entry.caveat && (
-        <p className="text-sm leading-relaxed text-muted">
-          <span className="font-medium text-text">Caveats: </span>{inline(entry.caveat)}
+        <p className="flex items-start gap-2 text-sm leading-relaxed text-muted">
+          <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" aria-hidden="true" />
+          <span><span className="font-medium text-text">Caveats: </span>{inline(entry.caveat)}</span>
         </p>
       )}
 
@@ -95,7 +100,10 @@ export default function LearningSection() {
       </header>
 
       <nav aria-label="In this section" className="rounded-2xl border border-line bg-surface p-5">
-        <p className="mb-3 font-mono text-xs uppercase tracking-wider text-faint">In this section</p>
+        <p className="mb-3 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-faint">
+          <List className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>In this section</span>
+        </p>
         <ol className="flex flex-col gap-2 text-sm">
           {section.entries.map((e, i) => (
             <li key={e.slug} className="grid grid-cols-[2rem_1fr]">
@@ -124,6 +132,7 @@ export default function LearningSection() {
           </Link>
         )}
       </nav>
+      <BackToTop />
     </div>
   );
 }
