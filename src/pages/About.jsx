@@ -1,9 +1,17 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Award, Terminal } from "lucide-react";
+import { Activity, ArrowLeftRight, ArrowUpRight, Award, Cloud, ShieldCheck, Sparkles, Terminal } from "lucide-react";
 import { site } from "../content/site";
 import { profile } from "../content/profile";
 import { learningSections } from "../content/learning";
 import { GithubIcon, LinkedinIcon } from "../components/Icons";
+
+const FOCUS_ICONS = {
+  "AI in engineering and operations": Sparkles,
+  Integration: ArrowLeftRight,
+  "Cloud and migration": Cloud,
+  "Security and DevSecOps": ShieldCheck,
+  Observability: Activity,
+};
 
 function Section({ id, title, children }) {
   return (
@@ -34,12 +42,18 @@ export default function About() {
 
       <Section id="focus-heading" title="What I focus on">
         <ul className="flex flex-col divide-y divide-line border-y border-line">
-          {profile.focus.map(([title, text]) => (
-            <li key={title} className="py-4">
-              <p className="font-medium text-text">{title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
-            </li>
-          ))}
+          {profile.focus.map(([title, text]) => {
+            const Icon = FOCUS_ICONS[title];
+            return (
+              <li key={title} className="py-4">
+                <p className="inline-flex items-center gap-2 font-medium text-text">
+                  {Icon && <Icon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />}
+                  <span>{title}</span>
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
+              </li>
+            );
+          })}
         </ul>
       </Section>
 

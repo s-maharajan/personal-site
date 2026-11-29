@@ -52,6 +52,8 @@ describe("prerendered routes", () => {
     expect(home.head).toContain(`href="${site.url}/"`);
     expect(home.body).toContain(escape(site.headline));
     expect(home.body).toContain('href="/learning"');
+    expect(home.body).toContain('href="/writing/apache-camel-integration-patterns-as-code"');
+    expect(home.body).toContain('href="/writing/moving-integrations-to-the-cloud-one-seam-at-a-time"');
     expect(about.head).toContain(`<title>About · ${site.handle}</title>`);
     expect(about.head).toContain(`href="${site.url}/about"`);
     expect(about.head).not.toBe(home.head);

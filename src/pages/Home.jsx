@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, BookOpen, Sparkles, Terminal } from "lucide-react";
+import { Activity, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, Cloud, Sparkles, Terminal } from "lucide-react";
 import { site } from "../content/site";
 import { profile } from "../content/profile";
 import { sortedArticles } from "../content/writing";
 import { learningSections } from "../content/learning";
 import { allEntries, entryCount, entryPath, formatDay } from "../lib/learning";
 import { GithubIcon, LinkedinIcon } from "../components/Icons";
+import Diagram from "../components/Diagram";
 import SectionCard from "../components/SectionCard";
 import PostList from "../components/PostList";
 
@@ -32,9 +33,30 @@ function SectionHeading({ title, intro, to, linkLabel, external = false }) {
   );
 }
 
+const PILLAR_META = {
+  Integration: {
+    icon: ArrowLeftRight,
+    stack: "IBM MQ · ACE · MuleSoft · Camel · Kafka · Service Bus",
+  },
+  "Cloud and migration": {
+    icon: Cloud,
+    stack: "Azure · AKS · Terraform · GitHub Actions",
+  },
+  Observability: {
+    icon: Activity,
+    stack: "Dynatrace · New Relic · DORA metrics",
+  },
+};
+
+const integrationPillars = profile.focus.filter(([title]) => title in PILLAR_META);
+
 export default function Home() {
   const [featured, ...rest] = sortedArticles;
   const recent = allEntries.slice(0, 3);
+  // Balance Home's writing list across AI migration, Integration and Cloud.
+  const coreIntegration = rest.filter((a) => a.area !== "AI");
+  const aiSpotlight = rest.filter((a) => a.area === "AI").slice(0, Math.max(0, 4 - coreIntegration.length));
+  const homePosts = [...aiSpotlight, ...coreIntegration].slice(0, 4);
 
   return (
     <div className="flex flex-col gap-20 sm:gap-24">
@@ -117,6 +139,40 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Integration & cloud craft */}
+      <section aria-labelledby="integration-heading" className="flex flex-col gap-5">
+        <SectionHeading
+          title={<span id="integration-heading">Integration &amp; cloud</span>}
+          intro="Connecting messaging, APIs and events — and moving legacy estates one reliable seam at a time."
+          to="/about"
+          linkLabel="Experience & profile"
+        />
+        <Diagram
+          steps={[
+            "Legacy estate (MQ, MFT, Mule)",
+            "Discover & map dependencies",
+            { label: "Parallel run & compare outputs", tone: "accent" },
+            "Cloud seam (Service Bus, AKS)",
+          ]}
+          caption="How large middleware estates move without stopping the business: understand the landscape, isolate one seam, and verify on real traffic before cutover."
+        />
+        <ul className="grid gap-4 md:grid-cols-3">
+          {integrationPillars.map(([title, text]) => {
+            const { icon: Icon, stack } = PILLAR_META[title];
+            return (
+              <li key={title} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5">
+                <span className="inline-flex items-center gap-2 font-serif text-lg text-text">
+                  <Icon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <span>{title}</span>
+                </span>
+                <p className="text-sm leading-relaxed text-muted">{text}</p>
+                <p className="mt-auto pt-1 font-mono text-[11px] text-faint">{stack}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
       {/* Learning sections */}
       <section aria-labelledby="sections-heading">
         <SectionHeading
@@ -133,12 +189,12 @@ export default function Home() {
       {/* Writing */}
       <section aria-labelledby="writing-heading">
         <SectionHeading
-          title={<span id="writing-heading">Latest writing</span>}
-          intro="Longer essays on integration, cloud and AI."
+          title={<span id="writing-heading">Selected writing</span>}
+          intro="Essays on integration patterns, cloud migration and practical AI."
           to="/writing"
-          linkLabel="All posts"
+          linkLabel={`All ${sortedArticles.length} posts`}
         />
-        <PostList posts={rest.slice(0, 4)} numbered />
+        <PostList posts={homePosts} numbered />
       </section>
 
       {/* Open source */}

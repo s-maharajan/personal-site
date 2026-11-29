@@ -1,12 +1,18 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { sortedArticles } from "../content/writing";
 import PostList from "../components/PostList";
 
 const topics = ["All", ...new Set(sortedArticles.map((a) => a.topic))];
 
 export default function Writing() {
-  const [topic, setTopic] = useState("All");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requested = searchParams.get("topic");
+  const topic = requested && topics.includes(requested) ? requested : "All";
   const posts = topic === "All" ? sortedArticles : sortedArticles.filter((a) => a.topic === topic);
+
+  const selectTopic = (next) => {
+    setSearchParams(next === "All" ? {} : { topic: next }, { replace: true });
+  };
 
   return (
     <div className="flex flex-col gap-8 pt-6">
@@ -23,7 +29,7 @@ export default function Writing() {
           <button
             key={t}
             type="button"
-            onClick={() => setTopic(t)}
+            onClick={() => selectTopic(t)}
             aria-pressed={topic === t}
             className={`rounded-full border px-3 py-1 transition-all duration-150 motion-safe:active:scale-[0.97] ${
               topic === t ? "border-accent bg-accent text-bg" : "border-line text-muted hover:border-accent hover:text-text"
