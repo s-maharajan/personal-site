@@ -907,8 +907,23 @@ export const learningSections = [
     "title": "Skills & harness",
     "kicker": "Instructions, plugins & workflows",
     "description": "The layer around the model: skills, instruction files, plugins and CI workflows that make agents consistent across people and repositories.",
-    "readTime": "8 min read",
+    "readTime": "9 min read",
     "entries": [
+      {
+        "slug": "claude-code-skills-and-plugins",
+        "title": "Claude Code: Skills and Plugins",
+        "date": "2026-11-30",
+        "source": "Anthropic",
+        "url": "https://github.com/anthropics/skills",
+        "takeaway": "A skill teaches a repeatable task. A plugin packages skills and other extensions for installation.",
+        "summary": "Anthropic's repository is a starting point for exploring Claude Code extensions. It includes a skill template and worked examples for tasks such as creating documents. The [official plugin directory](https://github.com/anthropics/claude-plugins-official) shows how to package and distribute extensions.",
+        "points": [
+          "A skill lives in its own folder. Its `SKILL.md` contains instructions and metadata, and the folder can also hold scripts and reference files.",
+          "Claude loads a skill when it is relevant to the task. A plugin can bundle skills with commands, agents and MCP server configuration."
+        ],
+        "tryIt": "Start with the skill template and teach Claude Code one repeatable task. Test it with a prompt that should trigger the skill and a similar prompt that should leave it idle.",
+        "caveat": "Anthropic publishes the sample skills for demonstration. Review the permissions and dependencies of any plugin before installing it."
+      },
       {
         "slug": "microsoft-waza",
         "title": "Microsoft Waza: Evals for Skills and Agents",
@@ -1256,6 +1271,29 @@ export const learningSections = [
     "readTime": "9 min read",
     "entries": [
       {
+        "slug": "demo-simulator",
+        "title": "Demo Simulator",
+        "date": "2026-12-03",
+        "source": "Demo Simulator project",
+        "url": "https://github.com/markrussinovich/DemoSimulator",
+        "takeaway": "Pause a recorded demo where you want to explain a step, then resume when the audience is ready.",
+        "summary": "Demo Simulator is a Windows app for presenting prerecorded walkthroughs. It bundles videos, pause points and presenter notes into a portable `.demosim` project that plays offline.",
+        "points": [
+          "Import MP4 or WebM clips, arrange them in order and mark the places where playback should stop.",
+          "Add presenter notes at each pause. During the demo, press Space to resume or jump back to revisit a step."
+        ],
+        "tryIt": "Download the [signed Windows build](https://github.com/markrussinovich/DemoSimulator/releases/latest), add a short screen recording and rehearse two pauses on the machine you will present from.",
+        "caveat": "Playback is silent and can briefly overshoot a pause point. Any cursor captured in the recording stays visible.",
+        "flow": {
+          "steps": [
+            "Import clips",
+            "Add pauses and notes",
+            "Save portable project",
+            "Present at your own pace"
+          ]
+        }
+      },
+      {
         "slug": "github-pr-overview-preview",
         "title": "GitHub PR Overview Preview",
         "date": "2026-11-23",
@@ -1593,8 +1631,40 @@ export const learningSections = [
     "title": "Models & frontier",
     "kicker": "Models to try & where research is heading",
     "description": "Models you can run yourself, new models worth trying in your coding tools, and a longer view on how AI changes scientific work.",
-    "readTime": "3 min read",
+    "readTime": "4 min read",
     "entries": [
+      {
+        "slug": "qwen4-35b-a3b-local-open-model",
+        "title": "Qwen4-35B-A3B: Running Locally",
+        "date": "2026-12-05",
+        "source": "Qwen model card",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "takeaway": "An Apache 2.0 model that uses about 3 billion parameters per token and can run locally with quantised weights.",
+        "summary": "Qwen4-35B-A3B is a mixture-of-experts model with a vision encoder and a native context window of about one million tokens. The 35B figure describes the core language model. The download also includes an n-gram embedding table and a head that supports speculative decoding.",
+        "points": [
+          "For each token, the model selects eight experts from a pool of 256 and runs one shared expert alongside them.",
+          "The model interleaves linear and sparse attention to reduce the memory needed to hold attention state across long inputs.",
+          "Unsloth's local runtime can keep the n-gram table on SSD to free memory for inference."
+        ],
+        "tryIt": "On a Mac with 24 GB of unified memory, try the 4-bit build listed in [Unsloth's local setup guide](https://unsloth.ai/docs/models/qwen4). Start with a short context and measure memory use before increasing it.",
+        "caveat": "The context limit describes what the architecture supports. The usable context on a given machine depends on quantisation, runtime and available memory."
+      },
+      {
+        "slug": "amazon-ergo-open-model",
+        "title": "Amazon Ergo: Open Weights and Split Inference",
+        "date": "2026-12-03",
+        "source": "AWS",
+        "url": "https://aws.amazon.com/products/ergo/",
+        "takeaway": "AWS offers its coding model on Bedrock and makes the weights available for self-hosting.",
+        "summary": "Ergo is a mixture-of-experts model for software engineering and tool-using agents. AWS lists 1.1 trillion total parameters, with 55 billion active per token. Its Turbo preview illustrates how a service can put prompt processing and token generation on different hardware.",
+        "points": [
+          "Trainium3 processes the prompt, and the Trainium3SR system accelerates token generation. [AWS's re:Invent write-up](https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/) explains the split.",
+          "AWS reports 400 output tokens per second on Bedrock and 2,200 in its limited Turbo preview.",
+          "The downloadable weights are subject to the Amazon Ergo Open-Weights License and its acceptable use policy."
+        ],
+        "tryIt": "Run the same small coding task with Ergo and your usual model. Compare time to first token, total task time and whether the output passes the existing tests.",
+        "caveat": "The throughput figures come from AWS. End-to-end timings also depend on prompt length, tool calls and test runs."
+      },
       {
         "slug": "gemini-4-carbon-in-copilot",
         "title": "Gemini 4 Carbon in Copilot",
