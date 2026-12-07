@@ -15,29 +15,29 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "lucide-react": "^1.11.0",
+    "lucide-react": "^1.84.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "react-router-dom": "^7.18.4"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/react": "^19.2.14",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
-    "eslint": "^10.2.1",
+    "eslint": "^10.16.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.5.0",
     "harfbuzzjs": "1.6.4",
-    "postcss": "^8.5.10",
-    "satori": "^0.63.2",
+    "postcss": "^8.5.34",
+    "satori": "^0.64.1",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.0.10",
-    "vitest": "^5.0.5"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "eslint-plugin-jsx-a11y": {
