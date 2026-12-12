@@ -7,8 +7,81 @@ export const learningSections = [
     "title": "Agent architecture",
     "kicker": "Loops, graphs & decisions",
     "description": "How to shape agent systems: when one loop is enough, when to wire loops into a graph, and when a small decision model beats a big generative one.",
-    "readTime": "6 min read",
+    "readTime": "8 min read",
     "entries": [
+      {
+        "slug": "software-factories-stream-palmer-and-poteto",
+        "title": "Software Factories Stream: Palmer and poteto",
+        "date": "2026-12-12",
+        "source": "matt palmer (@mattyp)",
+        "url": "https://x.com/mattyp/status/2131403649116979420",
+        "takeaway": "93-min talk: a factory is just a trigger plus a loop.",
+        "summary": "Matt Palmer and Lauren (poteto), who say they work on GrokBot / Grok Build at SpaceX AI, argue that a \"software factory\" is just an automated trigger feeding an agent loop. Do not automate a low-trust loop: first make agents write good code and verify themselves, mostly through deterministic checks.",
+        "points": [
+          "Low-trust loop: agent writes weak code, human reviews, re-prompts. Automating it just yields many bad PRs.",
+          "Move checks up the \"poteto pyramid\": codebase design, types, linters, CI, tests over prose rules and human review.",
+          "Add agent self-verification (runtime or formal), then add triggers (cron, webhook, email, alert)."
+        ],
+        "caveat": "Promotes their own products (GrokBot, Grok Build). Speakers note they have effectively unlimited tokens. Slides were not visible; names from audio may be misspelled.",
+        "flow": {
+          "steps": [
+            "Trigger such as crash webhook or cron",
+            "Cloud agent",
+            "Deterministic checks and self verify",
+            "PR for human review"
+          ]
+        }
+      },
+      {
+        "slug": "master-prompt-simplify-vibecoded-projects",
+        "title": "Master Prompt: Simplify Vibecoded Projects",
+        "date": "2026-12-12",
+        "source": "gabriel (@gabriel1)",
+        "url": "https://x.com/gabriel1/status/2130749150522114306",
+        "takeaway": "A long prompt telling an agent to reread your history and cut complexity 2-4x.",
+        "summary": "A long X article that you paste into an agent to \"fix\" a project built by repeatedly prompting AI (\"vibe coding\"). It tells the agent to recover your real intent from all past prompts, question every big decision, and cut the project's size 2-4x while proving it still works.",
+        "points": [
+          "Read every raw prompt and transcript, not summaries, with strong recency bias; newer prompts win conflicts.",
+          "Write down the real intent in a few sentences; assume 90 percent of what was said does not matter.",
+          "Zoom out: research best practices, list 10 increasingly risky options, look for the much cheaper design.",
+          "Rank the top 10 big-picture decisions to question; find root causes one level up instead of patching.",
+          "Assume core abstractions are over-complex; remove cases, dead code and dependencies; prove it works."
+        ],
+        "caveat": "Very long prompt costs tokens; \"do extensive research online\" may send project context to web tools. Review any big rewrite before merging.",
+        "flow": {
+          "steps": [
+            "All past prompts",
+            "Real intent in a few sentences",
+            "10 options and top 10 questions",
+            "Ruthless simplification",
+            "Proof it still works"
+          ]
+        }
+      },
+      {
+        "slug": "yc-self-improving-company-with-ai",
+        "title": "YC: Self-Improving Company with AI",
+        "date": "2026-12-07",
+        "source": "YouTube - Y Combinator",
+        "url": "https://www.youtube.com/watch?v=X_JsIHUfUjc",
+        "takeaway": "Tom Blomfield talk: run each company function as a self-improving AI loop.",
+        "summary": "Blomfield argues that using AI as a 20-30% productivity \"copilot\" is the old way. Instead, make the company's knowledge legible to AI and run each function as a loop that senses, decides, acts, checks and learns, so it improves even overnight with humans in a supervisory role.",
+        "points": [
+          "Five-layer loop [02:45]: a sensor layer (customer emails, support tickets, code changes, cancellations, telemetry), a policy layer (what the agent may do, what needs human permission, what must be logged), a tool layer (deterministic APIs such as \"query my database\"), a quality gate (evals, deterministic checks, safety filters, human review for high-risk actions) and a learning step that feeds back to the top.",
+          "The legibility rule [08:13]: record everything (partner emails, Slack, DMs, office hours). \"If it did not get recorded, it did not happen\" to the AI.",
+          "Diarization [09:15]: you cannot feed 100,000 hours into a context window, so condense recordings into categorised summaries and give the AI \"breadcrumbs\"."
+        ],
+        "caveat": "High-level and opinion-led; the 5x revenue figure is a spoken claim without a source. Recording every conversation raises consent and privacy issues. Auto-merging agent code to production needs strong quality gates.",
+        "flow": {
+          "steps": [
+            "Sensors - tickets, emails, telemetry",
+            "Policy layer - rules and approvals",
+            "Tool layer - deterministic APIs",
+            "Quality gate - evals and checks",
+            "Learning - fix and redeploy"
+          ]
+        }
+      },
       {
         "slug": "strands-decider-v2",
         "title": "Strands Decider v2",
@@ -244,8 +317,86 @@ export const learningSections = [
     "title": "AI-native engineering",
     "kicker": "How teams actually ship with agents",
     "description": "Practices from teams running agents across the whole delivery lifecycle: verification, layered review, cost control and keeping humans in charge of the reasoning.",
-    "readTime": "12 min read",
+    "readTime": "14 min read",
     "entries": [
+      {
+        "slug": "harness-engineering-agent-teams",
+        "title": "Harness Engineering: Agent Teams",
+        "date": "2026-12-12",
+        "source": "Pontiuz (@0xPontiuz)",
+        "url": "https://x.com/0xpontiuz/status/2129232013731176610",
+        "takeaway": "Guide: one writer, read-only helpers, clean-context reviewer, verifier.",
+        "summary": "A \"harness\" is everything around the model: tools, permissions, shared files, checks. The article argues multi-agent teams fail between agents, not inside them, and gives seven fixes. Core rule: \"intelligence runs in parallel, actions stay single-threaded.\"",
+        "points": [
+          "One writer per area; other agents only read, research and report.",
+          "A delegation contract for each subagent: objective, output format, tools, boundaries.",
+          "Shared state in repo files (for example PLAN.md), not messages.",
+          "Reviewer with clean context: sees only the contract, the diff and test output.",
+          "A verifier seat: nothing is done until a check passes; team size scales with the task."
+        ],
+        "caveat": "Secondary summary of others' claims; numbers are quoted, not re-measured. Contrast with d, which argues against predefined roles.",
+        "flow": {
+          "steps": [
+            "Lead writes PLAN.md",
+            "Read-only agents map code",
+            "Single builder writes code",
+            "Clean-context reviewer",
+            "Verifier runs checks"
+          ]
+        }
+      },
+      {
+        "slug": "dex-horthy-12-rules-anti-slop",
+        "title": "Dex Horthy: 12 Rules Anti-Slop",
+        "date": "2026-12-08",
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=-NFMsM2y0Vk&feature=youtu.be",
+        "takeaway": "Talk on running an agent software factory without shipping low-quality code.",
+        "summary": "Dex Horthy (formerly CEO of HumanLayer, now at Factory) argues a \"software factory\" (an automated pipeline where agents build, test and ship) is just quality engineering applied to agents. Agents are good at one-off tasks but poor at evolving a codebase over time, so humans must plan, verify and own the result. He closes by launching an Anti-Slop Manifesto.",
+        "points": [
+          "Forward pressure: route feature requests and incidents straight into the factory, so an on-call engineer wakes to a proposed fix PR, not just a stack trace.",
+          "Back pressure: agent code review, agent testing, CI, linters and even formal verification clean up mistakes before a human sees the work.",
+          "Plan before building, weighted by \"expected difficulty\" = chance it must change x cost to change it: skip debate on button colours, get database schemas right.",
+          "Give agents ways to verify their own work: screenshots, browsers, video, curl, and a runnable build environment."
+        ],
+        "caveat": "Speaker works at Factory, a vendor in this space. Benchmark numbers are his claims and were not independently checked here. Captions are machine-translated and contain obvious mishearings; slide content is not visible from audio, so the 12 rules are not all listed explicitly.",
+        "flow": {
+          "steps": [
+            "Requests and incidents",
+            "Plan and spec",
+            "Agent builds",
+            "Back pressure: review, tests, linters",
+            "Human verifies and ships"
+          ]
+        }
+      },
+      {
+        "slug": "anatomy-of-an-ai-software-factory",
+        "title": "Anatomy of an AI Software Factory",
+        "date": "2026-12-08",
+        "source": "Daily Dose of Data Science",
+        "url": "https://www.dailydoseofds.com/p/anatomy-of-an-ai-software-factory/",
+        "takeaway": "Guide plus Claude Code plugin for parallel agents with inspection and a merge queue.",
+        "summary": "A guide to running many coding agents on one repo without chaos, modelled on a car assembly line. It ships as a Claude Code plugin of plain files (subagents, skills, hooks, git worktrees) plus a demo app, Paper Tracker, with a ticket backlog.",
+        "points": [
+          "Separate agents per station: spec-writer, builder (in its own git worktree, i.e. a separate checkout), read-only evaluator, approver",
+          "The builder never grades its own work; the evaluator collects its own evidence (the article cites Anthropic finding self-grading is overly positive)",
+          "Hard rules decide which changes a human must see",
+          "A merge queue merges branches one at a time and re-runs tests on the merged result",
+          "`/factory:run` acts as the line supervisor; the factory itself is improved when it gets something wrong"
+        ],
+        "caveat": "Young repo (created 2026-11-30, ★23), no license listed. Running several agents costs tokens; the README has a cost/limits section worth reading first.",
+        "flow": {
+          "steps": [
+            "Ticket",
+            "Spec writer",
+            "Builder in worktree",
+            "Independent evaluator",
+            "Approver and merge queue",
+            "main"
+          ]
+        }
+      },
       {
         "slug": "karpathy-llm-learning-path",
         "title": "Karpathy LLM Learning Path",
@@ -907,8 +1058,122 @@ export const learningSections = [
     "title": "Skills & harness",
     "kicker": "Instructions, plugins & workflows",
     "description": "The layer around the model: skills, instruction files, plugins and CI workflows that make agents consistent across people and repositories.",
-    "readTime": "9 min read",
+    "readTime": "12 min read",
     "entries": [
+      {
+        "slug": "anthropic-avoid-role-subagents",
+        "title": "Anthropic: Avoid Role Subagents",
+        "date": "2026-12-12",
+        "source": "Miguel Ángel Durán (@midudev)",
+        "url": "https://x.com/midudev/status/2131113506233622670",
+        "takeaway": "midudev relays Anthropic advice against predefined role subagents.",
+        "summary": "midudev says Anthropic's guide \"unhobbling agent harnesses\" argues that fixed role subagents (tester agent, reviewer agent) are bad practice with frontier models: they duplicate work, split context and raise cost.",
+        "points": [
+          "Points to https://claude.dev/blog/unhobbling-agent-harnesses/ (not opened here).",
+          "A quote post links it to organisational problems: bureaucracy and context loss."
+        ],
+        "caveat": "Summary of a summary; read the Anthropic post before acting."
+      },
+      {
+        "slug": "copilot-studio-memory-ga",
+        "title": "Copilot Studio Memory GA",
+        "date": "2026-12-08",
+        "source": "Anushikha Sharma",
+        "url": "https://www.linkedin.com/posts/anushikhasharma_memory-microsoft-copilotstudio-share-7528242457717755905-Yvxd/",
+        "takeaway": "Copilot Studio agents can now remember per-user context across runs.",
+        "summary": "Agents built in Copilot Studio (Microsoft's low-code agent builder) can now store what users share and what they discover, then reuse it in later conversations and runs. It is generally available, meaning supported for production.",
+        "points": [
+          "Each agent keeps personal memories separately for each user account",
+          "Memories cover preferences, feedback, findings and business context",
+          "Makers steer memory through instructions: what to remember, when to use it, how to handle changes",
+          "Goal is to remember what matters for the job, not everything"
+        ],
+        "tryIt": "Enable Memory on a recurring-task agent in Copilot Studio (see the docs link above).",
+        "caveat": "A commenter asks how memory affects credit costs; the post does not answer. Stored user data raises privacy and retention questions to check in the docs.",
+        "flow": {
+          "steps": [
+            "User shares preferences",
+            "Agent stores per-user memory",
+            "Later run or conversation",
+            "Agent reuses context"
+          ]
+        }
+      },
+      {
+        "slug": "poteto-audit-agent-instructions-prompt",
+        "title": "Poteto: Audit Agent Instructions Prompt",
+        "date": "2026-12-07",
+        "source": "lauren (@poteto)",
+        "url": "https://x.com/poteto/status/2128595523787431957",
+        "takeaway": "Prompt to replace AGENTS.md prose with tests, lints and an ablation eval.",
+        "summary": "A single prompt that has an agent inventory every agent-facing doc (AGENTS.md, skills, cursor rules, spec docs), convert enforceable rules into lints and tests, then prove with a blinded A/B/C \"ablation\" eval (removing parts to see if they matter) which remaining text actually helps.",
+        "points": [
+          "Inventory each file and classify each claim: restates code (delete), mechanically enforceable (convert to lint/type/test, then delete), irreducible judgment (keep only if concise).",
+          "Move rules into CI first and shrink root instructions.",
+          "Pre-register a prune rule, then run 3 fresh replicates each of A (full docs), B (domain-only), C (minimal root only) on clean commits.",
+          "Audit transcripts for which files were actually opened; grade blinded diffs with a separate judge model plus probe tests."
+        ],
+        "caveat": "Nine eval runs per task cost tokens and time; the judge model can still be biased.",
+        "flow": {
+          "steps": [
+            "Inventory agent docs",
+            "Convert rules to lints and tests",
+            "Blinded A B C eval",
+            "Delete text that fails"
+          ]
+        }
+      },
+      {
+        "slug": "greg-isenberg-ai-agents-guide",
+        "title": "Greg Isenberg: AI Agents Guide",
+        "date": "2026-12-07",
+        "source": "GREG ISENBERG (@gregisenberg)",
+        "url": "https://x.com/gregisenberg/status/2128546860163879229",
+        "takeaway": "Seven-part guide: briefs, memory folder, skills, evals, parallel agents.",
+        "summary": "A seven-part practical guide arguing the edge comes from the setup around the model: a written brief, a memory folder, reusable skills, and evals. It works with local folder-based agents (Claude Code, Codex, Hermes Agent, OpenClaw) or cloud bots (Grok Bot).",
+        "points": [
+          "Brief like a new hire: Goal / Context / Done looks like / Avoid / Check your work, ending with \"ask me up to five questions\".",
+          "Memory: a `brain/` folder of plain files (AGENTS.md rules, me.md, voice.md, facts.md, decisions.md, people/, projects/) kept in git.",
+          "AGENTS.md rules: read core files first, never delete, date new facts, flag conflicts, ask instead of guessing.",
+          "Fix the brief, not the output, when a result misses; reused briefs show which skills to write."
+        ],
+        "caveat": "Marketing-tinted (\"better than 99.9% of people\"). Keep secrets out of memory files kept in git.",
+        "flow": {
+          "steps": [
+            "Written brief",
+            "Agent reads memory folder",
+            "Uses skills",
+            "Evals check output",
+            "Improve brief or skill"
+          ]
+        }
+      },
+      {
+        "slug": "microsoft-freehand-agent-harness",
+        "title": "Microsoft Freehand Agent Harness",
+        "date": "2026-12-07",
+        "source": "Rory Preddy",
+        "url": "https://www.linkedin.com/posts/rorypreddy_msft-microsoft-aiagents-share-7535695822139584512-sz4u/",
+        "takeaway": "Minimal agent harness: ~200-word prompt, one bash tool, self-managed context.",
+        "summary": "Freehand is an agent harness (the program that wraps a model, gives it tools and manages its memory) from Microsoft Research. It gives a frontier model only a ~200-word description, one `bash` tool, and control over its own context, on the idea that preset workflows help weaker models but hold frontier models back.",
+        "points": [
+          "One `bash` tool instead of a large tool suite.",
+          "A runtime description of about 200 words instead of long prescriptive prompts.",
+          "The model manages its own context, instead of the harness compacting at a fixed threshold.",
+          "A meter shows the model its context, cost and time use."
+        ],
+        "tryIt": "`pip install freehand-ai`",
+        "caveat": "Alpha. **No sandbox:** model commands run with your permissions and nothing asks first - use a container or VM. No licence shown in repo metadata. macOS and Linux only (Windows via WSL2). Results are the authors' own benchmarks.",
+        "flow": {
+          "steps": [
+            "Task",
+            "200-word prompt",
+            "Model decides",
+            "Single bash tool",
+            "Model edits own context"
+          ]
+        }
+      },
       {
         "slug": "claude-code-skills-and-plugins",
         "title": "Claude Code: Skills and Plugins",
@@ -1268,8 +1533,86 @@ export const learningSections = [
     "title": "Developer toolbox",
     "kicker": "Tools worth keeping close",
     "description": "Small, practical tools that remove friction: faster search, local cloud emulation, quick tunnels, reverse engineering and curated building blocks for agents.",
-    "readTime": "9 min read",
+    "readTime": "11 min read",
     "entries": [
+      {
+        "slug": "copilot-studio-mcp-step-by-step",
+        "title": "Copilot Studio MCP: Step by Step",
+        "date": "2026-12-12",
+        "source": "Douglas Romão",
+        "url": "https://www.linkedin.com/posts/douglas-romao_copilotstudio-githubcopilot-modelcontextprotocol-share-7536161808764813312-3Vaz/",
+        "takeaway": "Build a Copilot Studio agent from Copilot CLI via MCP.",
+        "summary": "A how-to (following Microsoft Learn) for using the Copilot Studio MCP server (MCP: a standard way for agents to call tools) from GitHub Copilot CLI or VS Code to draft a Copilot Studio agent safely.",
+        "points": [
+          "Add the MCP server to Copilot CLI; in VS Code search @mcp copilot-studio.",
+          "Start read-only: list environments, sign in in the browser, pick a dev environment.",
+          "Describe the agent; ask for instructions and config for approval; save as draft, do not publish.",
+          "Test with built-in tools; review target and changes before release."
+        ],
+        "tryIt": "`copilot mcp add copilot-studio-mcp -- npx -y @microsoft/copilot-studio-mcp@latest`",
+        "caveat": "Public preview; needs a work account. Agent can change real environments.",
+        "flow": {
+          "steps": [
+            "Copilot CLI",
+            "Copilot Studio MCP",
+            "Dev environment read-only",
+            "Draft agent",
+            "Human approves release"
+          ]
+        }
+      },
+      {
+        "slug": "sysinternals-30th-anniversary",
+        "title": "Sysinternals 30th Anniversary",
+        "date": "2026-12-08",
+        "source": "Mark Russinovich",
+        "url": "https://www.linkedin.com/posts/markrussinovich_sysinternals-just-turned-30-three-decades-share-7535088381907795969-NJQI/",
+        "takeaway": "Scott Hanselman and Mark Russinovich celebrate 30 years of Sysinternals with live demos of ProcMon, Process Explorer, ProcDump and the move to Linux.",
+        "summary": "An episode of *Scott and Mark Learn To* marking 30 years of Sysinternals, Microsoft's free Windows diagnostic tools. Four guests give short demos: long-running Process Monitor captures, hidden details in Process Explorer, ProcDump triggers combined with the WinDbg MCP server, and an AI-assisted port of the 2002 Filemon for Linux. It ends with a discussion of AI coding, taste, and iterative \"sculpting\" versus large up-front specs.",
+        "points": [
+          "**Process Monitor (ProcMon)** records file, registry and process activity. By default, filters only hide events from the view. Every event still goes into the backing store (the page file), so overnight captures can fill drive C.",
+          "**Process Explorer** lists processes and their handles. A handle is a numbered reference to a kernel object, such as a file, registry key or semaphore.",
+          "**ProcDump** writes a process memory snapshot (dump file) when a trigger fires: CPU, memory, hung window, performance counter, or exception.",
+          "The **WinDbg MCP server** lets an AI coding agent connect to an open dump and analyse it."
+        ],
+        "tryIt": "Download the suite from sysinternals.com (redirects to Microsoft Learn), then enable Drop Filtered Events in Process Monitor before a long capture.",
+        "caveat": "This is a celebratory episode with short demos, not a full tutorial. Audio cannot show menu names or exact command lines on screen, so check option names in the Sysinternals docs. Dump files contain process memory and may hold secrets. Sending them to an AI agent may send that data elsewhere.",
+        "flow": {
+          "steps": [
+            "Intermittent app problem",
+            "ProcDump trigger on exception or CPU",
+            "Dump file at the right moment",
+            "WinDbg MCP server",
+            "AI agent explains the call stack"
+          ]
+        }
+      },
+      {
+        "slug": "agent-session-insights",
+        "title": "Agent Session Insights",
+        "date": "2026-12-06",
+        "source": "Mark Russinovich",
+        "url": "https://www.linkedin.com/posts/markrussinovich_do-you-know-what-you-actually-contributed-share-7530403329366142976-UUii/",
+        "takeaway": "Offline reports on cost and decisions in agent sessions.",
+        "summary": "A Python CLI that turns coding agent logs (Copilot CLI, Claude Code, Codex, DeepSeek Harness, Cursor and Replit exports) into offline HTML/PDF reports and a replay player. It shows full messages, your decisions, per-turn token and cost estimates, and a timeline.",
+        "points": [
+          "Point it at a repo; it finds the newest matching session and freezes the logs",
+          "It runs the session's own agent harness headlessly to annotate the evidence",
+          "It generates HTML, PDF and a standalone player",
+          "`--noagent` gives cost accounting and replay without model calls"
+        ],
+        "tryIt": "`python -m pip install agent-session-insights`",
+        "caveat": "Requires Python 3.12+ and Playwright Chromium. The annotation step calls a signed-in model (normal charges) and DeepSeek Harness runs with workspace-write permission. Logs may contain secrets; reports stay local.",
+        "flow": {
+          "steps": [
+            "Repo path",
+            "Find newest session",
+            "Freeze logs",
+            "Harness annotates",
+            "HTML PDF player"
+          ]
+        }
+      },
       {
         "slug": "demo-simulator",
         "title": "Demo Simulator",
@@ -1631,8 +1974,32 @@ export const learningSections = [
     "title": "Models & frontier",
     "kicker": "Models to try & where research is heading",
     "description": "Models you can run yourself, new models worth trying in your coding tools, and a longer view on how AI changes scientific work.",
-    "readTime": "4 min read",
+    "readTime": "5 min read",
     "entries": [
+      {
+        "slug": "nadella-two-frontiers",
+        "title": "Nadella Two Frontiers",
+        "date": "2026-12-06",
+        "source": "Satya Nadella",
+        "url": "https://www.linkedin.com/posts/satyanadella_the-two-frontiers-of-intelligence-there-share-7535369122793209856-22Dr/",
+        "takeaway": "Essay on the cost-to-outcome frontier of AI.",
+        "summary": "Nadella argues the second frontier, the cost-to-outcome of using AI, matters as much as raw model capability. The goal is to match the right level of intelligence to each task, measured by verifiable outcomes, not to use the biggest model everywhere.",
+        "points": [
+          "Borrows George Stigler's 1961 economics of information: stop searching when marginal cost exceeds marginal return",
+          "Decision engines (fast classifiers) decide when to invoke an LLM and how much",
+          "GitHub Copilot Fusion orchestrates multiple models for frontier-level coding results at lower cost; he says Artificial Analysis put it at the top of its coding agent index",
+          "Unilever's trade claims system: started on a frontier model, built a benchmark, then tuned open-weight models to comparable results at a fraction of the cost"
+        ],
+        "caveat": "Opinion essay with a Microsoft product angle; the Copilot Fusion ranking claim is not independently shown here.",
+        "flow": {
+          "steps": [
+            "Task",
+            "Decision engine",
+            "Pick model size",
+            "Verified outcome"
+          ]
+        }
+      },
       {
         "slug": "qwen4-35b-a3b-local-open-model",
         "title": "Qwen4-35B-A3B: Running Locally",
