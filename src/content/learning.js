@@ -317,8 +317,34 @@ export const learningSections = [
     "title": "AI-native engineering",
     "kicker": "How teams actually ship with agents",
     "description": "Practices from teams running agents across the whole delivery lifecycle: verification, layered review, cost control and keeping humans in charge of the reasoning.",
-    "readTime": "14 min read",
+    "readTime": "15 min read",
     "entries": [
+      {
+        "slug": "agentic-software-factory-deep-dive",
+        "title": "Agentic Software Factory Deep Dive",
+        "date": "2026-12-13",
+        "source": "YouTube",
+        "url": "https://www.youtube.com/watch?v=pNmfMi-yjZk",
+        "takeaway": "Builder.io talk on agent loops that turn telemetry and feedback into verified, reviewed PRs.",
+        "summary": "A \"software factory\" is a set of scheduled coding-agent jobs that read bug reports, error logs and user feedback, fix only the issues an agent can reproduce and verify, open pull requests, review them and ship them under configurable policies. The speaker runs most work on his open-source Agent-Native project this way, using published skills (reusable agent instructions) that work in Codex or Claude Code.",
+        "points": [
+          "**Collect:** a scheduled skill (`factory collect`) pulls inputs such as Sentry errors, logs, uptime and P90 latency, GitHub issues and in-app feedback, then applies a policy defined in a YAML file plus natural-language prompts [02:34-03:13].",
+          "**Fix:** default policy accepts only clearly verifiable issues - the agent must reproduce, fix and verify - in its own isolated git worktree, then opens a PR. Anything else is batched for humans [03:13-04:22].",
+          "**Babysit and review:** the authoring agent must answer every review comment and CI failure; a separate review agent checks CI, conflicts and unresolved comments, then an approval policy decides auto-merge or human review [04:22-05:37].",
+          "**Oversight:** a watchdog skill nudges stalled threads; a weekly lookback skill hunts recurring issues and hands them to a larger model for a holistic fix [08:31-11:51]."
+        ],
+        "tryIt": "See the README at github.com/builderio/skills (installer CLI mentioned at 16:47; exact command not given in audio).",
+        "caveat": "The speaker's own claims, not independent results; the agent runs with your real credentials and comments as you; auto-merge needs strong tests and a beta stage; browser verification is memory- and token-hungry; slide and screen content not captured from audio; model names may be misheard.",
+        "flow": {
+          "steps": [
+            "Telemetry and feedback",
+            "Factory collect and policy",
+            "Agent fixes and verifies in worktree",
+            "PR babysit and review",
+            "Approval policy: ship or human"
+          ]
+        }
+      },
       {
         "slug": "harness-engineering-agent-teams",
         "title": "Harness Engineering: Agent Teams",
