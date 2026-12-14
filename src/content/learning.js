@@ -7,8 +7,56 @@ export const learningSections = [
     "title": "Agent architecture",
     "kicker": "Loops, graphs & decisions",
     "description": "How to shape agent systems: when one loop is enough, when to wire loops into a graph, and when a small decision model beats a big generative one.",
-    "readTime": "8 min read",
+    "readTime": "9 min read",
     "entries": [
+      {
+        "slug": "claude-managed-agents-bedrock-preview",
+        "title": "Claude Managed Agents on Bedrock",
+        "date": "2026-12-14",
+        "source": "AWS AI Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+        "takeaway": "AWS manages the agent loop and session state while tools run in an environment you control.",
+        "summary": "AWS published a December 11 walkthrough of its Claude Managed Agents preview. An application sends tasks to a session and reads progress events. The service manages model calls and conversation history, while a tool runner executes commands in AgentCore runtime or on compute you operate.",
+        "points": [
+          "An agent definition holds the model, instructions and tools. A session holds a task conversation.",
+          "IAM controls access. Tool runners can connect through PrivateLink.",
+          "Session events record tool calls and replies for inspection."
+        ],
+        "tryIt": "Follow the official technical-writer walkthrough in a development AWS account, then inspect the session events and tool-runner permissions.",
+        "caveat": "Preview availability depends on Region. Session history and memory persist until deleted. Commands inherit the tool runner’s access, so scope its files, credentials and network.",
+        "flow": {
+          "steps": [
+            "Application task",
+            "Managed session and model",
+            "Tool runner",
+            "Tool result",
+            "Progress events"
+          ]
+        }
+      },
+      {
+        "slug": "copilot-decision-models",
+        "title": "Copilot Decision Models",
+        "date": "2026-12-14",
+        "source": "GitHub Changelog",
+        "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+        "takeaway": "Use a structured decision call to classify, route or score an input.",
+        "summary": "GitHub announced decision models in public preview on December 12. They return probabilities for yes/no, multiple-choice and scoring questions in one pass. This gives an agent a smaller step for choosing a tool or deciding whether a request needs escalation.",
+        "points": [
+          "The Copilot SDK exposes decisions.ask for up to 32 questions over shared context.",
+          "The CLI supports headless decisions through copilot -p with --decision and text or JSONL output."
+        ],
+        "tryIt": "Compare decision-model routing with your existing router on a labelled set of requests. Measure accuracy and time per decision.",
+        "caveat": "Public preview across Copilot plans. Access is programmatic or headless, so look in the SDK and CLI documentation for the entry points.",
+        "flow": {
+          "steps": [
+            "Shared context",
+            "Structured questions",
+            "Answer probabilities",
+            "Route or escalate"
+          ]
+        }
+      },
       {
         "slug": "software-factories-stream-palmer-and-poteto",
         "title": "Software Factories Stream: Palmer and poteto",
@@ -1086,6 +1134,22 @@ export const learningSections = [
     "description": "The layer around the model: skills, instruction files, plugins and CI workflows that make agents consistent across people and repositories.",
     "readTime": "12 min read",
     "entries": [
+      {
+        "slug": "copilot-programmatic-tool-calling",
+        "title": "Copilot Programmatic Tool Calling",
+        "date": "2026-12-14",
+        "source": "GitHub Changelog",
+        "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+        "takeaway": "Let a short JavaScript program coordinate tool calls and return a filtered result.",
+        "summary": "GitHub introduced an opt-in preview on December 10. Copilot can use run_program to chain calls, loop over inputs and reduce large tool outputs before returning to the model. This can reduce the number of model turns needed for repetitive work.",
+        "points": [
+          "The JavaScript runtime reaches files, network and shell through existing Copilot tools.",
+          "Program execution and nested tool calls retain the usual permissions, hooks and sandbox settings.",
+          "The preview supports Copilot CLI, the Copilot app, VS Code and the SDK."
+        ],
+        "tryIt": "In Copilot CLI 1.0.123 or later, enable /settings programmaticToolCalling on and restart. Compare a repeated lookup task with your earlier run.",
+        "caveat": "The preview is disabled by default. Organisation policies still govern access, and speed improvements depend on the task."
+      },
       {
         "slug": "anthropic-avoid-role-subagents",
         "title": "Anthropic: Avoid Role Subagents",
