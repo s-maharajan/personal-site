@@ -368,6 +368,29 @@ export const learningSections = [
     "readTime": "15 min read",
     "entries": [
       {
+        "slug": "poteto-stream-20-agent-tips",
+        "title": "Poteto Stream: 20 Agent Tips",
+        "date": "2026-12-17",
+        "source": "aneri (@0xaneri)",
+        "url": "https://x.com/0xaneri/status/2132897573266772327",
+        "takeaway": "20 practical habits for managing coding agents, from a 4.5-hour game-building stream.",
+        "summary": "A 20-point recap plus a ~5-minute highlight video of @poteto building a game with a team of named AI agents. The core idea: manage agents like a small studio team - give roles, ask questions, request status and honest feedback, and save parallel \"swarms\" for work that truly splits.",
+        "points": [
+          "Each agent gets a name and a job (QA, concept art, game design, community, sound design).",
+          "The human acts as manager: hands off work, asks for restatements, status updates and reviews.",
+          "Agents do research, playtesting and write a handoff note at end of day."
+        ],
+        "caveat": "This is a highlight clip, not the full 4.5-hour stream; audio alone cannot show the on-screen tooling. \"Rage\" and \"raise the stakes\" tips are anecdotal, not measured.",
+        "flow": {
+          "steps": [
+            "Human manager",
+            "Named specialist agents",
+            "Research, build, playtest",
+            "Status, feedback, handoff note"
+          ]
+        }
+      },
+      {
         "slug": "agentic-software-factory-deep-dive",
         "title": "Agentic Software Factory Deep Dive",
         "date": "2026-12-13",
@@ -840,8 +863,32 @@ export const learningSections = [
     "title": "Agent security",
     "kicker": "Sandboxes, injection & supply chain",
     "description": "What changes when software reads untrusted content and acts on it: prompt injection defences, isolation designs and a practical open-source security stack.",
-    "readTime": "7 min read",
+    "readTime": "8 min read",
     "entries": [
+      {
+        "slug": "github-apps-workload-federation",
+        "title": "GitHub Apps: Keyless Actions Workflows",
+        "date": "2026-12-20",
+        "source": "GitHub Changelog",
+        "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
+        "takeaway": "A trusted workflow can authenticate as a GitHub App without a stored private key.",
+        "summary": "GitHub announced workload federation for GitHub Apps in public preview on December 18. A workflow exchanges its OpenID Connect token at runtime for a short-lived installation access token, so the app's private key no longer has to sit in Actions secrets.",
+        "points": [
+          "A policy on the app names the trusted repository, workflow file, branch and event types.",
+          "Workflows use actions/create-github-app-token v3.5.0 or later with a client-id, no private-key input and id-token: write.",
+          "The token is limited to the permissions and repositories granted to the app installation."
+        ],
+        "tryIt": "Move one workflow to a federation policy. Delete the stored key only after every workflow that uses it has migrated.",
+        "caveat": "Public preview for private apps and workflows in the same organization. Each app allows up to 10 policies, and each policy trusts one workflow file on one branch.",
+        "flow": {
+          "steps": [
+            "Actions workflow",
+            "OIDC token",
+            "App federation policy",
+            "Short-lived installation token"
+          ]
+        }
+      },
       {
         "slug": "security-fundamentals-40-topics",
         "title": "Security Fundamentals: 40 Topics",
@@ -1132,8 +1179,34 @@ export const learningSections = [
     "title": "Skills & harness",
     "kicker": "Instructions, plugins & workflows",
     "description": "The layer around the model: skills, instruction files, plugins and CI workflows that make agents consistent across people and repositories.",
-    "readTime": "12 min read",
+    "readTime": "13 min read",
     "entries": [
+      {
+        "slug": "poteto-pstack-cursor-agent-skills",
+        "title": "Poteto pstack: Cursor Agent Skills",
+        "date": "2026-12-20",
+        "source": "cursor/plugins on GitHub",
+        "url": "https://github.com/cursor/plugins/tree/main/pstack",
+        "takeaway": "Copyable skills that make an agent restate the task, check what a change could break and prove the fix.",
+        "summary": "pstack is Lauren Tan's (poteto) open-source set of agent skills, published in Cursor's plugins repo. Its main skill, poteto-mode, reads a request, picks from 22 playbooks such as bug fix, refactoring or investigation, and runs the other skills as needed. It installs in Cursor and Claude Code.",
+        "points": [
+          "in-your-own-words makes the agent restate your goal, which exposes misunderstandings early.",
+          "blast-radius looks for breakage beyond the diff and proves the key safety fact by running real code.",
+          "no-prose replaces enforceable written rules with code, types, lints and tests.",
+          "create-verification-skill generates a project skill that drives your app the way a user does."
+        ],
+        "tryIt": "Read the blast-radius skill, then use it on a small diff you do not fully trust.",
+        "caveat": "The skills encode one engineer's working style, so adapt them. Parallel workflows such as swarm use more tokens. pstack is MIT licensed; other plugins in the repo carry their own licences.",
+        "flow": {
+          "steps": [
+            "Task request",
+            "poteto-mode picks a playbook",
+            "Skills run as steps",
+            "Checks on real code",
+            "Verified change"
+          ]
+        }
+      },
       {
         "slug": "copilot-programmatic-tool-calling",
         "title": "Copilot Programmatic Tool Calling",
@@ -1623,8 +1696,32 @@ export const learningSections = [
     "title": "Developer toolbox",
     "kicker": "Tools worth keeping close",
     "description": "Small, practical tools that remove friction: faster search, local cloud emulation, quick tunnels, reverse engineering and curated building blocks for agents.",
-    "readTime": "11 min read",
+    "readTime": "12 min read",
     "entries": [
+      {
+        "slug": "copilot-cloud-sandbox-build-and-test",
+        "title": "Copilot Cloud Sandboxes: Build and Test",
+        "date": "2026-12-20",
+        "source": "GitHub Changelog",
+        "url": "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/",
+        "takeaway": "Inspect and test an agent's work inside its own cloud environment, without a local checkout.",
+        "summary": "On December 15 GitHub added file access, a terminal, port forwarding and Tailscale connectivity to Copilot cloud sessions. You can run a failing test where the agent is working, or open its web app from your own device before giving feedback.",
+        "points": [
+          "Forwarded ports get a private URL that only you can open after signing in to GitHub.",
+          "Tailscale lets a session reach internal resources such as package registries and staging environments.",
+          "A separate December 15 release lets Copilot use desktop apps and a browser in the sandbox, then share screenshots and videos."
+        ],
+        "tryIt": "Open a terminal in a Copilot cloud session and run the test suite yourself before reviewing the diff.",
+        "caveat": "Port forwarding is rolling out in phases during December. Use Tailscale grants to limit what an agent session can reach on a private network.",
+        "flow": {
+          "steps": [
+            "Copilot cloud session",
+            "Files, terminal and ports",
+            "Test the running app",
+            "Feedback to the agent"
+          ]
+        }
+      },
       {
         "slug": "copilot-studio-mcp-step-by-step",
         "title": "Copilot Studio MCP: Step by Step",
