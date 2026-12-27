@@ -7,7 +7,6 @@ export const site = {
   title: "Principal Software Engineer",
   role: "Principal Software Engineer · Integration, Cloud & AI",
   headline: "Integration, Cloud & AI.",
-  location: "Remote / London & Worldwide",
   url: "https://s-maharajan.vercel.app",
   tagline: "Connecting systems, data and AI on the cloud, built to stay reliable.",
   links: {

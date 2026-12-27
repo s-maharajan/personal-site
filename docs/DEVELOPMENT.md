@@ -53,8 +53,8 @@ Content lives in `src/content/`:
 
 | File | What it holds |
 | --- | --- |
-| `site.js` | Handle, job title, full role, headline, tagline, location, canonical URL, and the GitHub and LinkedIn links. |
-| `profile.js` | The about page: intro, focus areas, highlights, an anonymised timeline, certifications, open-source projects. |
+| `site.js` | Handle, job title, full role, headline, tagline, canonical URL, and the GitHub and LinkedIn links. |
+| `profile.js` | Short bio for About, engineering focus areas and open-source projects. |
 | `writing.js` | The essays, listed at `/writing` and shown at `/writing/<slug>`. |
 | `learning.js` | The learning log: curated entries grouped into sections. |
 | `nav.js` | Header and footer navigation. |

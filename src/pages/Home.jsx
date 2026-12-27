@@ -48,8 +48,6 @@ const PILLAR_META = {
   },
 };
 
-const integrationPillars = profile.focus.filter(([title]) => title in PILLAR_META);
-
 export default function Home() {
   const [featured, ...rest] = sortedArticles;
   const recent = allEntries.slice(0, 3);
@@ -82,9 +80,8 @@ export default function Home() {
             </a>
           )}
         </div>
-        <dl className="fade-in fade-in-4 mt-4 grid grid-cols-3 gap-4 border-y border-line py-5 font-sans">
+        <dl className="fade-in fade-in-4 mt-4 grid grid-cols-2 gap-4 border-y border-line py-5 font-sans">
           {[
-            [profile.years, "years in integration"],
             [sortedArticles.length, "essays"],
             [entryCount, "curated notes"],
           ].map(([value, label]) => (
@@ -145,7 +142,7 @@ export default function Home() {
           title={<span id="integration-heading">Integration &amp; cloud</span>}
           intro="Connecting messaging, APIs and events — and moving legacy estates one reliable seam at a time."
           to="/about"
-          linkLabel="Experience & profile"
+          linkLabel="About me"
         />
         <Diagram
           steps={[
@@ -157,7 +154,7 @@ export default function Home() {
           caption="How large middleware estates move without stopping the business: understand the landscape, isolate one seam, and verify on real traffic before cutover."
         />
         <ul className="grid gap-4 md:grid-cols-3">
-          {integrationPillars.map(([title, text]) => {
+          {profile.focus.map(([title, text]) => {
             const { icon: Icon, stack } = PILLAR_META[title];
             return (
               <li key={title} className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5">

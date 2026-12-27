@@ -85,8 +85,8 @@ review, and it is importable from the app, the build scripts and the tests alike
 
 | File | What it holds |
 | --- | --- |
-| `site.js` | Handle, job title, role, headline, tagline, location, canonical URL, and the GitHub and LinkedIn links. No email address and no full name is published. |
-| `profile.js` | The about page: intro, focus areas, highlights, an anonymised timeline, certifications and open-source projects. Employer and client names, contact details and figures are deliberately left out. |
+| `site.js` | Handle, job title, role, headline, tagline, canonical URL, and the GitHub and LinkedIn links. No email address and no full name is published. |
+| `profile.js` | Short bio for About, engineering focus areas and open-source projects. |
 | `writing.js` | The essays. Each has an `area` (`AI`, `Integration` or `Cloud`), a topic, a date, a summary, `sources` (learning entry slugs) and `references` (outside links). Lists show AI essays first, then newest first. |
 | `learning.js` | The learning log: curated entries grouped into sections, each with a takeaway, a summary, how it works, a way to try it, caveats, a source link, and usually a `flow` diagram. |
 | `nav.js` | Header and footer navigation. |
