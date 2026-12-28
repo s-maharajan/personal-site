@@ -37,8 +37,7 @@ work-internal wording. There are tests for each of those rules.
   are.
 - **Learning** — a curated, section-by-section log: what was learned, how it works, a way to
   try it, and the caveats. Most entries carry a step-by-step diagram of how the thing works.
-- **About** — the career profile: intro, focus areas, highlights, an anonymised timeline,
-  certifications and open-source projects.
+- **About** — a short bio with GitHub and LinkedIn links.
 - **Everywhere** — mobile-first, keyboard accessible, light/dark/auto themes, shareable
   URLs, and a 404 page served with a real 404 status.
 
@@ -133,8 +132,8 @@ Content lives in `src/content/`:
 
 | File | What it holds |
 | --- | --- |
-| `site.js` | Handle, job title (`title`, shown above the home headline), full role (`role`, used in titles and the About page), headline, tagline, location, canonical URL, and the GitHub and LinkedIn links. No email address and no full name is published. |
-| `profile.js` | The About page profile from the CV: intro, focus areas (AI first), highlights, an anonymised timeline, certifications and open-source projects. Employer and client names, contact details and figures stay out. |
+| `site.js` | Handle, job title (`title`, shown above the home headline), full role (`role`, used in titles and the About page), headline, tagline, canonical URL, and the GitHub and LinkedIn links. No email address and no full name is published. |
+| `profile.js` | Short bio for About, engineering focus areas and open-source projects. Employer and client names, contact details and figures stay out. |
 | `writing.js` | Published essays, listed at `/writing` and shown at `/writing/<slug>`. Each essay has an `area` (`AI`, `Integration` or `Cloud`); lists always show AI essays first, then newest first. Each essay lists `sources` (learning entry slugs) and `references` (outside links); a Sources section is added from them. A section can carry a `diagram`. |
 | `learning.js` | The learning log: curated notes grouped into sections, shown at `/learning` and `/learning/<section>`. |
 | `nav.js` | Header and footer navigation. |

@@ -127,6 +127,14 @@ describe("profile links", () => {
   });
 });
 
+describe("experience section", () => {
+  it.each(["/", "/about"])("is not shown on %s", (path) => {
+    const { body } = render(path);
+    expect(body).not.toMatch(/experience-heading|years in integration|Experience &amp; profile/i);
+    expect(body).not.toMatch(/<h2[^>]*>(?:<[^>]+>)*\s*Experience\b/i);
+  });
+});
+
 describe("home hero", () => {
   it("does not repeat the focus areas above the headline", () => {
     const { body } = render("/");
